@@ -40,7 +40,6 @@ export class ProfileService {
       this.nationalize(name)
     ]).catch((e) => {
       console.log(e);
-      console.log(e);
       if (e instanceof HttpException) {
         throw new BadGatewayException(e.message);
       }
@@ -101,6 +100,7 @@ export class ProfileService {
   private async genderize(name: string)   {
     const { data } = await firstValueFrom(this.httpService.get<GenderizeResponse>(`https://api.genderize.io?name=${name}`).pipe(
       catchError((error) => {
+        console.log(error)
         throw this.externalApiError('Genderize');
       })
     ));
@@ -113,6 +113,7 @@ export class ProfileService {
   private async agify(name: string)   {
     const { data } = await firstValueFrom(this.httpService.get<AgifyResponse>(`https://api.agify.io?name=${name}`).pipe(
       catchError((error) => {
+        console.log(error)
         throw this.externalApiError('Agify');
       })
     ));
@@ -125,6 +126,7 @@ export class ProfileService {
   private async nationalize(name: string)   {
     const { data } = await firstValueFrom(this.httpService.get<NationalizeResponse>(`https://api.nationalize.io?name=${name}`).pipe(
       catchError((error) => {
+        console.log(error)
         throw this.externalApiError('Nationalize');
       })
     ));
