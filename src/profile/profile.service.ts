@@ -40,6 +40,7 @@ export class ProfileService {
       this.nationalize(name)
     ]).catch((e) => {
       console.log(e);
+      console.log(e);
       if (e instanceof HttpException) {
         throw new BadGatewayException(e.message);
       }
